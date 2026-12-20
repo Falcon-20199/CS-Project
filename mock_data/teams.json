@@ -1,0 +1,44 @@
+[
+  {
+    "team_id": 101,
+    "team_name": "LOUD",
+    "region": "Americas",
+    "coach_name": "Bruno Garcia"
+  },
+  {
+    "team_id": 102,
+    "team_name": "NRG",
+    "region": "Americas",
+    "coach_name": "Bonkar Rench"
+  },
+  {
+    "team_id": 103,
+    "team_name": "EDG",
+    "region": "China",
+    "coach_name": "Autumn"
+  },
+  {
+    "team_id": 104,
+    "team_name": "GE",
+    "region": "Pacific",
+    "coach_name": "Platoon"
+  },
+  {
+    "team_id": 105,
+    "team_name": "FNATIC",
+    "region": "EMEA",
+    "coach_name": "Elmapuddy"
+  },
+  {
+    "team_id": 106,
+    "team_name": "SENTINELS",
+    "region": "Americas",
+    "coach_name": "Kaplan"
+  },
+  {
+    "team_id": 107,
+    "team_name": "T1",
+    "region": "EMEA",
+    "coach_name": "kim dong-gun"
+  }
+]

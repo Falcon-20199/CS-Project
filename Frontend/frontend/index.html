@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esports Management | Tactical Ops System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ems-logo.svg" />
+  <link rel="stylesheet" href="css/style.css?v=20261218d" />
+  <link rel="stylesheet" href="css/bg3d.css?v=20261214l" />
+</head>
+<body class="page-dashboard">
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="index.html" class="topbar-brand">
+          <div class="brand-mark">
+            <img src="assets/ems-logo.svg" alt="EMS Logo" class="brand-mark-logo" />
+          </div>
+          <div class="brand-text">
+            <h1>Esports Management</h1>
+            <span>Tactical Ops System</span>
+          </div>
+        </a>
+
+        <nav id="topbar-nav" class="topbar-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link active" data-page="dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="teams.html" class="nav-link" data-page="teams">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Teams</span>
+          </a>
+          <a href="players.html" class="nav-link" data-page="players">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Players</span>
+          </a>
+          <a href="matches.html" class="nav-link" data-page="matches">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>Matches</span>
+          </a>
+          <a href="analytics.html" class="nav-link" data-page="analytics">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <div class="topbar-right">
+          <span id="data-mode-pill" class="mode-pill">Loading...</span>
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page-head-row">
+        <div>
+          <span class="page-eyebrow">// 01 COMMAND CENTER</span>
+          <h1 class="page-title">Dashboard Overview</h1>
+        </div>
+        <div class="page-head-actions">
+          <button type="button" id="refresh-dashboard-btn" class="btn btn-secondary btn-sm">
+            <span>Refresh Feed</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Tactical Hero Banner -->
+      <section class="hero-banner-3d tilt-3d-surface" data-tilt-max="4" aria-label="Tactical Ops Banner">
+        <span class="hud-bg" aria-hidden="true"></span>
+        <span class="hud-frame" aria-hidden="true"></span>
+        <div class="hero-banner-copy">
+          <span class="hero-season-tag">SEASON 2026 &mdash; SPLIT 2</span>
+          <h2 class="hero-banner-title">Tactical Ops</h2>
+          <p class="hero-banner-sub">Every squad. Every player. Every clutch.</p>
+        </div>
+        <div id="hero-reticle-slot" class="hero-banner-reticle" aria-hidden="true"></div>
+      </section>
+
+      <!-- 4 Color-Tabbed KPI Cards with 3D Tilt & Sparklines -->
+      <section class="kpi-grid" aria-label="Key Performance Indicators">
+        <article class="kpi-card tilt-3d-surface" data-tone="red" data-tilt-max="6">
+          <span class="hud-bg" aria-hidden="true"></span>
+          <span class="hud-frame" aria-hidden="true"></span>
+          <span class="kpi-angle-tab"><span>Teams</span></span>
+          <div class="kpi-body-row">
+            <div>
+              <span class="kpi-value" id="kpi-teams">0</span>
+              <span class="kpi-meta">&#9650; registered squads</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-teams" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="kpi-card tilt-3d-surface" data-tone="purple" data-tilt-max="6">
+          <span class="hud-bg" aria-hidden="true"></span>
+          <span class="hud-frame" aria-hidden="true"></span>
+          <span class="kpi-angle-tab"><span>Players</span></span>
+          <div class="kpi-body-row">
+            <div>
+              <span class="kpi-value" id="kpi-players">0</span>
+              <span class="kpi-meta">&#9650; active roster</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-players" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="kpi-card tilt-3d-surface" data-tone="green" data-tilt-max="6">
+          <span class="hud-bg" aria-hidden="true"></span>
+          <span class="hud-frame" aria-hidden="true"></span>
+          <span class="kpi-angle-tab"><span>Matches</span></span>
+          <div class="kpi-body-row">
+            <div>
+              <span class="kpi-value" id="kpi-matches">0</span>
+              <span class="kpi-meta" id="kpi-matches-meta">0 TBD / 0 Completed</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-matches" aria-hidden="true"></div>
+          </div>
+        </article>
+
+        <article class="kpi-card tilt-3d-surface" data-tone="amber" data-tilt-max="6">
+          <span class="hud-bg" aria-hidden="true"></span>
+          <span class="hud-frame" aria-hidden="true"></span>
+          <span class="kpi-angle-tab"><span>Pending Logs</span></span>
+          <div class="kpi-body-row">
+            <div>
+              <span class="kpi-value" id="kpi-stats">0</span>
+              <span class="kpi-meta" id="kpi-stats-meta">&#9650; post-match entries</span>
+            </div>
+            <div class="kpi-sparkline" id="spark-stats" aria-hidden="true"></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Recent Matches Skewed Feed -->
+      <section aria-label="Recent Matches">
+        <div class="section-bar-head">
+          <div class="section-bar-title-wrap">
+            <h2 class="section-bar-title">Recent Matches</h2>
+          </div>
+          <a href="matches.html" class="btn btn-primary btn-sm">
+            <span>View All &rarr;</span>
+          </a>
+        </div>
+
+        <div id="recent-matches-feed" class="skew-strip-list"></div>
+      </section>
+
+      <!-- MVP Spotlight Banner -->
+      <section id="mvp-spotlight-bar" class="mvp-spotlight-bar" aria-label="MVP Spotlight">
+        <span class="hud-bg" aria-hidden="true"></span>
+        <span class="hud-frame" aria-hidden="true"></span>
+        <span class="mvp-tag">
+          <svg class="mvp-crown-icon" viewBox="0 0 28 22" fill="none" aria-hidden="true">
+            <path d="M3 17L1.5 5L8.5 11L14 3L19.5 11L26.5 5L25 17H3Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+            <line x1="4" y1="20" x2="24" y2="20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+          <span>MVP SPOTLIGHT</span>
+        </span>
+        <span class="mvp-player-name" id="mvp-player-name">&mdash;</span>
+        <span class="mvp-metrics" id="mvp-player-metrics">Awaiting logged match stats</span>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import {
+      getLeaderboardReport,
+      getMatches,
+      getMatchStatsReport,
+      getPendingStatsReport,
+      getPlayers,
+      getTeams,
+    } from "./js/api.js?v=20261214s";
+    import {
+      animateCounter,
+      escapeHtml,
+      getTeamBrandTheme,
+      getTeamEmblemSvg,
+      getTeamMonogram,
+      initChrome,
+      renderEmptyState,
+      showToast,
+    } from "./js/ui.js?v=20261216j";
+
+    initChrome("dashboard");
+
+    (function renderHeroHudReticle() {
+      const cx = 790;
+      const cy = 95;
+      const degToPt = (r, deg) => {
+        const rad = (deg * Math.PI) / 180;
+        return [cx + Math.cos(rad) * r, cy + Math.sin(rad) * r];
+      };
+      const arcPath = (r, startDeg, endDeg) => {
+        const [x1, y1] = degToPt(r, startDeg);
+        const [x2, y2] = degToPt(r, endDeg);
+        const largeArc = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+        return `M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      };
+
+      const outerTicks = Array.from({ length: 72 }, (_, idx) => {
+        const deg = idx * 5;
+        const isCardinal = deg % 90 === 0;
+        const isMajor = deg % 30 === 0;
+        const rIn = isCardinal ? 72 : isMajor ? 74 : 76.5;
+        const rOut = 80;
+        const [x1, y1] = degToPt(rIn, deg);
+        const [x2, y2] = degToPt(rOut, deg);
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#FDBA74" stroke-opacity="${isMajor ? "0.48" : "0.22"}" stroke-width="${isMajor ? "1.1" : "0.75"}" />`;
+      }).join("");
+
+      const innerArcTicks = Array.from({ length: 24 }, (_, idx) => {
+        const deg = -82 + idx * 6.5;
+        const [x1, y1] = degToPt(64.5, deg);
+        const [x2, y2] = degToPt(67.5, deg);
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#FB923C" stroke-opacity="0.38" stroke-width="0.85" />`;
+      }).join("");
+
+      const rulerTicks = Array.from({ length: 28 }, (_, idx) => {
+        const x = 446 + idx * 8;
+        const isMajor = idx % 4 === 0;
+        const y2 = isMajor ? cy + 7 : cy + 4;
+        return `<line x1="${x}" y1="${cy}" x2="${x}" y2="${y2}" stroke="#F59E0B" stroke-opacity="${isMajor ? "0.52" : "0.30"}" stroke-width="${isMajor ? "1" : "0.75"}" />`;
+      }).join("");
+
+      const radialRays = [-154, -124, -48, 34, 124, 152]
+        .map((deg) => {
+          const [x1, y1] = degToPt(68, deg);
+          const [x2, y2] = degToPt(340, deg);
+          return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#FB923C" stroke-opacity="0.30" stroke-width="0.9" />`;
+        })
+        .join("");
+
+      const arc1Start = degToPt(60, -90);
+      const stepY = (arc1Start[1] - 4).toFixed(1);
+
+      document.getElementById("hero-reticle-slot").innerHTML = `
+        <svg class="hero-radar-svg" viewBox="0 0 960 190" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="reticleWarmAura" cx="82.3%" cy="50%" r="36%">
+              <stop offset="0%" stop-color="#FB923C" stop-opacity="0.22" />
+              <stop offset="38%" stop-color="#EF233C" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="hudRulerFade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#F59E0B" stop-opacity="0" />
+              <stop offset="35%" stop-color="#FB923C" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.58" />
+            </linearGradient>
+            <filter id="hudCrosshairGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <filter id="hudCenterCoreGlow" x="-120%" y="-120%" width="340%" height="340%">
+              <feGaussianBlur stdDeviation="4.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Ambient reticle glow matching reference warm-orange halo -->
+          <rect x="0" y="0" width="960" height="190" fill="url(#reticleWarmAura)" />
+
+          <!-- Sweeping large left tactical arcs reaching box edges -->
+          <circle cx="${cx}" cy="${cy}" r="286" stroke="#FB923C" stroke-opacity="0.24" stroke-width="1" />
+          <circle cx="${cx}" cy="${cy}" r="168" stroke="#FB923C" stroke-opacity="0.38" stroke-width="1.1" />
+          <circle cx="${cx}" cy="${cy}" r="94" stroke="#FDBA74" stroke-opacity="0.22" stroke-width="0.9" stroke-dasharray="3 4" />
+
+          <!-- Radial sector rays -->
+          ${radialRays}
+
+          <!-- Horizontal ruler & crisp telemetry bars -->
+          <line x1="390" y1="${cy}" x2="958" y2="${cy}" stroke="url(#hudRulerFade)" stroke-width="1" />
+          <line x1="${cx}" y1="0" x2="${cx}" y2="190" stroke="#FB923C" stroke-opacity="0.28" stroke-width="0.9" />
+          ${rulerTicks}
+          <g fill="#FB923C" fill-opacity="0.45">
+            <rect x="556" y="${cy - 10}" width="32" height="2.2" rx="1" />
+            <rect x="594" y="${cy - 10}" width="10" height="2.2" rx="1" />
+            <rect x="614" y="${cy - 12}" width="3" height="7" />
+            <rect x="619" y="${cy - 9}" width="3" height="4" />
+            <rect x="624" y="${cy - 14}" width="3" height="9" />
+            <rect x="646" y="${cy - 10}" width="22" height="2" rx="1" />
+          </g>
+
+          <!-- Fine 360-deg compass ticks around r=76..80 -->
+          <circle cx="${cx}" cy="${cy}" r="80" stroke="#FDBA74" stroke-opacity="0.20" stroke-width="0.8" />
+          <circle cx="${cx}" cy="${cy}" r="74" stroke="#FB923C" stroke-opacity="0.16" stroke-width="0.8" />
+          ${outerTicks}
+
+          <!-- Subtle thin guide circle & inner ticks under the orange sweep segments -->
+          <circle cx="${cx}" cy="${cy}" r="60" stroke="#FB923C" stroke-opacity="0.26" stroke-width="0.9" />
+          ${innerArcTicks}
+
+          <!-- Two crisp glowing segmented orange outer sweep arcs (with 12 o'clock step notch) -->
+          <path d="M ${cx} ${stepY} L ${arc1Start[0].toFixed(1)} ${arc1Start[1].toFixed(1)} ${arcPath(60, -90, 72).replace(/^M [^A]+/, "")}" stroke="#F98A54" stroke-width="2.6" stroke-linecap="butt" filter="url(#hudCrosshairGlow)" />
+          <path d="${arcPath(60, 106, 224)}" stroke="#F98A54" stroke-width="2.6" stroke-linecap="round" filter="url(#hudCrosshairGlow)" />
+
+          <!-- Bright warm-cream target ring (r=40) -->
+          <circle cx="${cx}" cy="${cy}" r="40" stroke="#FFE7CE" stroke-opacity="0.92" stroke-width="2" filter="url(#hudCrosshairGlow)" />
+
+          <!-- Fine inner dotted/segmented ring (r=22) -->
+          <circle cx="${cx}" cy="${cy}" r="22" stroke="#FFD6AE" stroke-opacity="0.62" stroke-width="1.2" stroke-dasharray="10 4 2 4 6 4" />
+
+          <!-- Four crisp bright crosshair bars straddling r=40 (from r=26 to r=52) -->
+          <g stroke="#FFF2E3" stroke-width="2.2" stroke-linecap="round" filter="url(#hudCrosshairGlow)">
+            <line x1="${cx}" y1="${cy - 52}" x2="${cx}" y2="${cy - 26}" />
+            <line x1="${cx}" y1="${cy + 26}" x2="${cx}" y2="${cy + 52}" />
+            <line x1="${cx - 52}" y1="${cy}" x2="${cx - 26}" y2="${cy}" />
+            <line x1="${cx + 26}" y1="${cy}" x2="${cx + 52}" y2="${cy}" />
+          </g>
+
+          <!-- Glowing center reticle dot -->
+          <circle cx="${cx}" cy="${cy}" r="7.5" fill="#FDBA74" fill-opacity="0.34" filter="url(#hudCenterCoreGlow)" />
+          <circle cx="${cx}" cy="${cy}" r="3.6" fill="#FFF7EE" filter="url(#hudCenterCoreGlow)" class="reticle-pulse" style="transform-origin:${cx}px ${cy}px;" />
+        </svg>
+      `;
+    })();
+
+    const kpiTeams = document.getElementById("kpi-teams");
+    const kpiPlayers = document.getElementById("kpi-players");
+    const kpiMatches = document.getElementById("kpi-matches");
+    const kpiMatchesMeta = document.getElementById("kpi-matches-meta");
+    const kpiStats = document.getElementById("kpi-stats");
+    const kpiStatsMeta = document.getElementById("kpi-stats-meta");
+    const recentFeed = document.getElementById("recent-matches-feed");
+    const refreshBtn = document.getElementById("refresh-dashboard-btn");
+    const mvpName = document.getElementById("mvp-player-name");
+    const mvpMetrics = document.getElementById("mvp-player-metrics");
+
+    function renderSparkline(containerId, count) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const baseHeights = [12, 17, 22, 27, 32];
+      const activeBars = count > 0 ? Math.min(4, Math.max(2, Math.ceil(count / 2))) : 0;
+      el.innerHTML = baseHeights
+        .map((h, i) => `<span class="kpi-spark-bar ${i < activeBars ? "" : "dim"}" style="height:${h}px"></span>`)
+        .join("");
+    }
+
+    async function loadDashboard() {
+      try {
+        const [teams, players, matches, statsReport, leaderboard, pendingReport] = await Promise.all([
+          getTeams(),
+          getPlayers(),
+          getMatches(),
+          getMatchStatsReport(),
+          getLeaderboardReport().catch(() => []),
+          getPendingStatsReport(),
+        ]);
+
+        const teamMap = new Map(teams.map((t) => [t.team_id, t]));
+        const completedCount = matches.filter((m) => m.winner_id !== null && m.winner_id !== undefined).length;
+        const tbdCount = matches.length - completedCount;
+        const decidedPct = matches.length > 0 ? Math.round((completedCount / matches.length) * 100) : 0;
+
+        animateCounter(kpiTeams, teams.length, { duration: 650 });
+        animateCounter(kpiPlayers, players.length, { duration: 750 });
+        animateCounter(kpiMatches, matches.length, { duration: 700 });
+        kpiMatchesMeta.textContent = `${tbdCount} TBD / ${completedCount} Completed`;
+        animateCounter(kpiStats, pendingReport.pending_count, { duration: 800 });
+        kpiStatsMeta.textContent =
+          pendingReport.pending_count > 0
+            ? `▲ ${pendingReport.pending_count} player stats pending in ${pendingReport.pending_matches} completed matches`
+            : `▲ All ${pendingReport.completed_matches} completed matches fully logged`;
+
+        renderSparkline("spark-teams", teams.length);
+        renderSparkline("spark-players", players.length);
+        renderSparkline("spark-matches", matches.length);
+        renderSparkline("spark-stats", completedCount);
+
+        if (leaderboard && leaderboard.length > 0) {
+          const top = leaderboard[0];
+          const kills = Number(top.total_kills) || 0;
+          const assists = Number(top.total_assists) || 0;
+          const matchesPlayed = Number(top.matches_played) || 0;
+          const perf = (kills * 4.5 + assists * 2 + matchesPlayed * 10).toFixed(1);
+          mvpName.textContent = String(top.ign || "UNKNOWN").toUpperCase();
+          mvpMetrics.textContent = `PERF ${perf}  •  KILLS ${kills}  •  ASSISTS ${assists}  •  ${String(top.team_name || "").toUpperCase()}`;
+        } else {
+          mvpName.textContent = "NO MVP DATA";
+          mvpMetrics.textContent = "Log match stats in Analytics to compute MVP Spotlight";
+        }
+
+        if (matches.length === 0) {
+          renderEmptyState(recentFeed, {
+            title: "No Matches Scheduled Yet",
+            description: "Register teams and schedule fixtures in Match Center to populate the live feed.",
+          });
+          return;
+        }
+
+        const completedAccents = [
+          { hex: "#10B981", glow: "rgba(16, 185, 129, 0.34)", softBg: "rgba(16, 185, 129, 0.10)", pillBg: "rgba(9, 8, 18, 0.94)", pillBorder: "rgba(52, 211, 153, 0.58)", statusBg: "rgba(16, 185, 129, 0.20)", statusBorder: "rgba(52, 211, 153, 0.62)", statusColor: "#6EE7B7" },
+          { hex: "#38BDF8", glow: "rgba(56, 189, 248, 0.34)", softBg: "rgba(56, 189, 248, 0.10)", pillBg: "rgba(9, 8, 18, 0.94)", pillBorder: "rgba(52, 211, 153, 0.58)", statusBg: "rgba(16, 185, 129, 0.20)", statusBorder: "rgba(52, 211, 153, 0.62)", statusColor: "#6EE7B7" },
+          { hex: "#10B981", glow: "rgba(16, 185, 129, 0.34)", softBg: "rgba(16, 185, 129, 0.10)", pillBg: "rgba(9, 8, 18, 0.94)", pillBorder: "rgba(52, 211, 153, 0.58)", statusBg: "rgba(16, 185, 129, 0.20)", statusBorder: "rgba(52, 211, 153, 0.62)", statusColor: "#6EE7B7" },
+        ];
+
+        const recent = [...matches].slice(-3).reverse();
+        let completedIdx = 0;
+        recentFeed.innerHTML = recent
+          .map((m) => {
+            const t1 = teamMap.get(m.team1_id);
+            const t2 = teamMap.get(m.team2_id);
+            const hasWinner = m.winner_id !== null && m.winner_id !== undefined;
+            const winner = hasWinner ? teamMap.get(m.winner_id) : null;
+            const hasScore = Number.isFinite(Number(m.team1_score)) && Number.isFinite(Number(m.team2_score)) && (m.team1_score > 0 || m.team2_score > 0);
+            const centerLabel = hasScore ? `${m.team1_score} - ${m.team2_score}` : "VS";
+
+            const t1Name = t1 ? t1.team_name : `Team #${m.team1_id}`;
+            const t2Name = t2 ? t2.team_name : `Team #${m.team2_id}`;
+            const t1Code = getTeamMonogram(t1Name);
+            const t2Code = getTeamMonogram(t2Name);
+            const t1Theme = getTeamBrandTheme(t1Name, t1Code, m.team1_id);
+            const t2Theme = getTeamBrandTheme(t2Name, t2Code, m.team2_id);
+            const t1Emblem = getTeamEmblemSvg(t1Name, t1Code, m.team1_id);
+            const t2Emblem = getTeamEmblemSvg(t2Name, t2Code, m.team2_id);
+
+            const tone = hasWinner
+              ? completedAccents[completedIdx++ % completedAccents.length]
+              : { hex: "#F59E0B", glow: "rgba(245, 158, 11, 0.34)", softBg: "rgba(245, 158, 11, 0.10)", pillBg: "rgba(18, 13, 10, 0.88)", pillBorder: "rgba(245, 158, 11, 0.44)", statusBg: "rgba(245, 158, 11, 0.22)", statusBorder: "rgba(251, 191, 36, 0.62)", statusColor: "#FDE68A" };
+
+            const statusText = hasWinner
+              ? `WIN • ${winner ? winner.team_name : `#${m.winner_id}`}`
+              : "UPCOMING";
+
+            return `
+              <a href="matches.html" class="skew-strip skew-strip-match ${hasWinner ? "is-completed" : "is-upcoming"}" style="--strip-accent:${tone.hex}; --strip-glow:${tone.glow}; --strip-soft:${tone.softBg}; --score-bg:${tone.pillBg}; --score-border:${tone.pillBorder}; --status-bg:${tone.statusBg}; --status-border:${tone.statusBorder}; --status-color:${tone.statusColor};">
+                <span class="strip-row-wm left" style="color:${t1Theme.logo};" aria-hidden="true">${t1Emblem}</span>
+                <span class="strip-row-wm right" style="color:${t2Theme.logo};" aria-hidden="true">${t2Emblem}</span>
+                <span class="strip-wedge" aria-hidden="true"></span>
+                <span class="strip-id">#${escapeHtml(m.match_id)}</span>
+                <span class="strip-team-slot">
+                  <span class="strip-team-icon" style="color:${t1Theme.logo}; --emblem-glow:${t1Theme.glow};" aria-hidden="true">${t1Emblem}</span>
+                  <span class="strip-team">${escapeHtml(t1Name)}</span>
+                </span>
+                <span class="strip-score-cell">
+                  <span class="strip-score-pill">${escapeHtml(centerLabel)}</span>
+                </span>
+                <span class="strip-team-slot right">
+                  <span class="strip-team right">${escapeHtml(t2Name)}</span>
+                  <span class="strip-team-icon" style="color:${t2Theme.logo}; --emblem-glow:${t2Theme.glow};" aria-hidden="true">${t2Emblem}</span>
+                </span>
+                <span class="strip-status-group">
+                  <span class="match-status-pill">${escapeHtml(statusText)}</span>
+                  <span class="mono" style="color:${tone.hex}; font-weight:800;">&rsaquo;</span>
+                </span>
+              </a>
+            `;
+          })
+          .join("");
+      } catch (err) {
+        showToast(err.message || "Failed to load dashboard overview.", "error");
+      }
+    }
+
+    refreshBtn.addEventListener("click", loadDashboard);
+    loadDashboard();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/bg3d.js?v=20261214l"></script>
+</body>
+</html>

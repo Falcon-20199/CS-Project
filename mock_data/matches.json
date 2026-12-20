@@ -1,0 +1,68 @@
+[
+  {
+    "match_id": 301,
+    "tour_name": "VCT Americas Kickoff",
+    "match_date": "2026-12-04 18:00:00",
+    "team1_id": 101,
+    "team2_id": 102,
+    "team1_score": 13,
+    "team2_score": 8,
+    "winner_id": 101,
+    "status": "Completed"
+  },
+  {
+    "match_id": 302,
+    "tour_name": "VCT Pacific vs China",
+    "match_date": "2026-12-06 19:30:00",
+    "team1_id": 103,
+    "team2_id": 104,
+    "team1_score": 13,
+    "team2_score": 8,
+    "winner_id": 103,
+    "status": "Completed"
+  },
+  {
+    "match_id": 303,
+    "tour_name": "VCT Masters Clash",
+    "match_date": "2026-12-08 20:00:00",
+    "team1_id": 105,
+    "team2_id": 106,
+    "team1_score": 11,
+    "team2_score": 13,
+    "winner_id": 106,
+    "status": "Completed"
+  },
+  {
+    "match_id": 304,
+    "tour_name": "VCT Upper Semifinal",
+    "match_date": "2026-12-15 18:00:00",
+    "team1_id": 101,
+    "team2_id": 103,
+    "team1_score": 13,
+    "team2_score": 6,
+    "winner_id": 101,
+    "status": "Completed"
+  },
+  {
+    "match_id": 305,
+    "tour_name": "TBD",
+    "match_date": "2026-12-16 09:00:00",
+    "team1_id": 102,
+    "team2_id": 105,
+    "team1_score": 0,
+    "team2_score": 0,
+    "winner_id": null,
+    "status": "SCHEDULED"
+  },
+  {
+    "match_id": 306,
+    "tour_name": "TBD",
+    "match_date": "2026-12-16 18:00:00",
+    "team1_id": 103,
+    "team2_id": 107,
+    "team1_score": 0,
+    "team2_score": 0,
+    "winner_id": null,
+    "status": "SCHEDULED"
+  }
+]

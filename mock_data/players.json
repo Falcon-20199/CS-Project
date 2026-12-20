@@ -1,0 +1,212 @@
+[
+  {
+    "player_id": 201,
+    "tag_name": "Falcon",
+    "real_name": "Robin",
+    "team_id": 101
+  },
+  {
+    "player_id": 202,
+    "tag_name": "Victor",
+    "real_name": "Vinay",
+    "team_id": 101
+  },
+  {
+    "player_id": 203,
+    "tag_name": "Less",
+    "real_name": "Felipe",
+    "team_id": 101
+  },
+  {
+    "player_id": 204,
+    "tag_name": "Saadhak",
+    "real_name": "Matias",
+    "team_id": 101
+  },
+  {
+    "player_id": 205,
+    "tag_name": "Cauanzin",
+    "real_name": "Cauan",
+    "team_id": 101
+  },
+  {
+    "player_id": 206,
+    "tag_name": "Something",
+    "real_name": "Abhishek",
+    "team_id": 102
+  },
+  {
+    "player_id": 207,
+    "tag_name": "Jampi",
+    "real_name": "Jon",
+    "team_id": 102
+  },
+  {
+    "player_id": 208,
+    "tag_name": "Ethan",
+    "real_name": "Ethan",
+    "team_id": 102
+  },
+  {
+    "player_id": 209,
+    "tag_name": "Crashies",
+    "real_name": "Austin",
+    "team_id": 102
+  },
+  {
+    "player_id": 210,
+    "tag_name": "S0m",
+    "real_name": "Sam",
+    "team_id": 102
+  },
+  {
+    "player_id": 211,
+    "tag_name": "Erde",
+    "real_name": "Ram Altman",
+    "team_id": 103
+  },
+  {
+    "player_id": 212,
+    "tag_name": "Reflex",
+    "real_name": "Nikhil",
+    "team_id": 103
+  },
+  {
+    "player_id": 213,
+    "tag_name": "ZmjjKK",
+    "real_name": "Zheng",
+    "team_id": 103
+  },
+  {
+    "player_id": 214,
+    "tag_name": "CHICHOO",
+    "real_name": "Wan",
+    "team_id": 103
+  },
+  {
+    "player_id": 215,
+    "tag_name": "Smoggy",
+    "real_name": "Zhang",
+    "team_id": 103
+  },
+  {
+    "player_id": 216,
+    "tag_name": "Xavier",
+    "real_name": "Vinod",
+    "team_id": 104
+  },
+  {
+    "player_id": 217,
+    "tag_name": "Jingg",
+    "real_name": "Chad",
+    "team_id": 104
+  },
+  {
+    "player_id": 218,
+    "tag_name": "SkRossi",
+    "real_name": "Ganesh",
+    "team_id": 104
+  },
+  {
+    "player_id": 219,
+    "tag_name": "Lightning",
+    "real_name": "Abhirup",
+    "team_id": 104
+  },
+  {
+    "player_id": 220,
+    "tag_name": "Texture",
+    "real_name": "Kim",
+    "team_id": 104
+  },
+  {
+    "player_id": 221,
+    "tag_name": "Derke",
+    "real_name": "Nikita",
+    "team_id": 105
+  },
+  {
+    "player_id": 222,
+    "tag_name": "Boaster",
+    "real_name": "Jake",
+    "team_id": 105
+  },
+  {
+    "player_id": 223,
+    "tag_name": "Alfajer",
+    "real_name": "Emir",
+    "team_id": 105
+  },
+  {
+    "player_id": 224,
+    "tag_name": "Chronicle",
+    "real_name": "Timofey",
+    "team_id": 105
+  },
+  {
+    "player_id": 225,
+    "tag_name": "Leo",
+    "real_name": "Leo",
+    "team_id": 105
+  },
+  {
+    "player_id": 226,
+    "tag_name": "TenZ",
+    "real_name": "Tyson",
+    "team_id": 106
+  },
+  {
+    "player_id": 227,
+    "tag_name": "Zekken",
+    "real_name": "Zachary",
+    "team_id": 106
+  },
+  {
+    "player_id": 228,
+    "tag_name": "Sacy",
+    "real_name": "Gustavo",
+    "team_id": 106
+  },
+  {
+    "player_id": 229,
+    "tag_name": "Johnqt",
+    "real_name": "Mohamed",
+    "team_id": 106
+  },
+  {
+    "player_id": 230,
+    "tag_name": "Zellsis",
+    "real_name": "Jordan",
+    "team_id": 106
+  },
+  {
+    "player_id": 231,
+    "tag_name": "Shadow",
+    "real_name": "Mayank",
+    "team_id": 107
+  },
+  {
+    "player_id": 232,
+    "tag_name": "Munchkin",
+    "real_name": "Anay",
+    "team_id": 107
+  },
+  {
+    "player_id": 233,
+    "tag_name": "stax",
+    "real_name": "Riyan",
+    "team_id": 107
+  },
+  {
+    "player_id": 234,
+    "tag_name": "meteor",
+    "real_name": "jun-syaung",
+    "team_id": 107
+  },
+  {
+    "player_id": 235,
+    "tag_name": "buzz",
+    "real_name": "Ned",
+    "team_id": 107
+  }
+]

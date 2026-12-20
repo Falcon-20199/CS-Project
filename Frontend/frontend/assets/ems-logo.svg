@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="emsShieldBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171E30" />
+      <stop offset="55%" stop-color="#0C101C" />
+      <stop offset="100%" stop-color="#070911" />
+    </linearGradient>
+    <linearGradient id="emsRimGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4655" />
+      <stop offset="50%" stop-color="#E11D48" />
+      <stop offset="100%" stop-color="#FB7185" />
+    </linearGradient>
+    <linearGradient id="emsCrimson" x1="20" y1="8" x2="44" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5B69" />
+      <stop offset="100%" stop-color="#BE123C" />
+    </linearGradient>
+    <linearGradient id="emsTextGrad" x1="15" y1="22" x2="49" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Tactical Shield Frame -->
+  <polygon
+    points="32,3 56,12 59,30 49,51 32,61 15,51 5,30 8,12"
+    fill="url(#emsShieldBg)"
+    stroke="url(#emsRimGrad)"
+    stroke-width="2.2"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner Chamfered Hairline -->
+  <polygon
+    points="32,7 52.5,14.5 55,29.5 46.2,48.2 32,57 17.8,48.2 9,29.5 11.5,14.5"
+    fill="none"
+    stroke="rgba(255,255,255,0.12)"
+    stroke-width="1"
+    stroke-linejoin="round"
+  />
+
+  <!-- Top Apex Chevron -->
+  <polygon points="32,9 41,14.5 32,18 23,14.5" fill="url(#emsCrimson)" />
+
+  <!-- Side Wing Notches -->
+  <polygon points="10.5,22.5 14.2,24.5 13,34.5 9.5,31" fill="#FF4655" opacity="0.88" />
+  <polygon points="53.5,22.5 49.8,24.5 51,34.5 54.5,31" fill="#FF4655" opacity="0.88" />
+
+  <!-- Stylized Geometric EMS Monogram (skewed slightly for esports motion) -->
+  <g transform="skewX(-6) translate(3.3, 0)">
+    <!-- E -->
+    <path d="M15 23 H24 V26.4 H18.5 V29.8 H23 V33.2 H18.5 V36.6 H24 V40 H15 Z" fill="url(#emsTextGrad)" />
+    <!-- M -->
+    <path d="M26 40 V23 H29.6 L32 30.6 L34.4 23 H38 V40 H34.6 V29.6 L32 36.8 L29.4 29.6 V40 Z" fill="url(#emsTextGrad)" />
+    <!-- S -->
+    <path d="M40 23 H49 V26.4 H43.4 V29.8 H49 V40 H40 V36.6 H45.6 V33.2 H40 Z" fill="url(#emsTextGrad)" />
+  </g>
+
+  <!-- Tactical Lower Bar & Core Diamond -->
+  <polygon points="21,43.5 43,43.5 40.5,46.5 23.5,46.5" fill="url(#emsCrimson)" />
+  <polygon points="32,48.5 36.5,52 32,55.5 27.5,52" fill="#F8FAFC" opacity="0.9" />
+</svg>

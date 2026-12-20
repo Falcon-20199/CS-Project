@@ -1,0 +1,32 @@
+html {
+    background-color: #090811 !important;
+    background-image:
+        radial-gradient(circle at 12% 16%, rgba(239, 35, 60, 0.22) 0%, rgba(239, 35, 60, 0.04) 34%, transparent 62%),
+        radial-gradient(circle at 88% 24%, rgba(139, 92, 246, 0.24) 0%, rgba(139, 92, 246, 0.05) 38%, transparent 66%),
+        linear-gradient(180deg, #090811 0%, #0D0B18 55%, #090811 100%) !important;
+    background-attachment: fixed;
+    min-height: 100%;
+}
+
+body {
+    background: transparent !important;
+    position: relative;
+    z-index: 1;
+}
+
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Keep all page wrappers/nav/main above #bg-canvas without changing their styling */
+header, nav, main, section, .container, .wrapper, .dashboard-container {
+    position: relative;
+    z-index: 1;
+}

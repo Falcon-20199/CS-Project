@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" fill="none">
+  <defs>
+    <!-- Metallic Champagne-Gold Line Gradients (inspired by reference wallpaper) -->
+    <linearGradient id="goldSheenA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d996" stop-opacity="0.72" />
+      <stop offset="45%" stop-color="#c89b3c" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#f7e3ad" stop-opacity="0.65" />
+    </linearGradient>
+
+    <linearGradient id="goldSheenB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d8ad52" stop-opacity="0.58" />
+      <stop offset="50%" stop-color="#7c5d23" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#f3d488" stop-opacity="0.62" />
+    </linearGradient>
+
+    <!-- Valorant Crimson-to-Gold Accent Curve Gradient -->
+    <linearGradient id="valorantCurveA" x1="0%" y1="50%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#ff4655" stop-opacity="0.68" />
+      <stop offset="55%" stop-color="#e5a94c" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#f5d996" stop-opacity="0.25" />
+    </linearGradient>
+
+    <linearGradient id="valorantCurveB" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4655" stop-opacity="0.15" />
+      <stop offset="45%" stop-color="#ff4655" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#d4a64a" stop-opacity="0.48" />
+    </linearGradient>
+
+    <!-- Subtle Bright Golden Radial Glow for Line Join Points -->
+    <radialGradient id="joinGlowGold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.88" />
+      <stop offset="28%" stop-color="#ffd86b" stop-opacity="0.56" />
+      <stop offset="60%" stop-color="#e3a930" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#e3a930" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="jointBloom" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Subtle Translucent Geometric Facets -->
+  <g opacity="0.12">
+    <polygon points="80,140 290,70 220,280" fill="#c89b3c" fill-opacity="0.22" />
+    <polygon points="560,120 790,60 690,260" fill="#ff4655" fill-opacity="0.14" />
+    <polygon points="980,220 1210,130 1140,360" fill="#c89b3c" fill-opacity="0.18" />
+    <polygon points="410,510 640,420 580,680" fill="#c89b3c" fill-opacity="0.15" />
+    <polygon points="1030,570 1280,470 1350,740" fill="#ff4655" fill-opacity="0.12" />
+  </g>
+
+  <!-- Triangulated Geometric Wireframe Mesh -->
+  <g stroke="url(#goldSheenA)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+    <!-- Left / Upper-Left Cluster -->
+    <path d="M-20,60 L80,140 L290,70 L220,280 L80,140 L-10,330 L120,460 L220,280 L380,220 L290,70 L460,-10" />
+    <path d="M290,70 L560,120 L380,220 L510,330 L220,280 L310,470 L120,460 L30,650 L-30,490" />
+    <path d="M120,460 L250,640 L310,470 L410,510 L510,330 L690,260 L560,120 L790,60 L740,-20" />
+
+    <!-- Center Cluster -->
+    <path d="M560,120 L690,260 L840,180 L790,60 L1010,90 L840,180 L980,220 L1010,90 L1180,-10" />
+    <path d="M690,260 L640,420 L510,330 L410,510 L640,420 L820,390 L690,260 L840,180 L980,220" />
+    <path d="M820,390 L980,220 L1140,360 L820,390 L930,540 L640,420 L580,680 L410,510 L250,640" />
+
+    <!-- Right / Lower-Right Cluster -->
+    <path d="M1010,90 L1210,130 L980,220 L1140,360 L1210,130 L1410,70 L1470,260 L1210,130" />
+    <path d="M1140,360 L1320,310 L1470,260 L1390,480 L1140,360 L1030,570 L930,540 L840,740 L580,680" />
+    <path d="M1030,570 L1280,470 L1390,480 L1350,740 L1030,570 L1080,820 L840,740 L720,920" />
+    <path d="M1280,470 L1480,590 L1350,740 L1470,880 L1080,820 L1350,740" />
+  </g>
+
+  <!-- Secondary Finer Cross-Mesh Lines -->
+  <g stroke="url(#goldSheenB)" stroke-width="0.9" opacity="0.55">
+    <path d="M-20,60 L290,70 M80,140 L380,220 M220,280 L120,460 L410,510 M250,640 L150,860 L420,810 L580,680" />
+    <path d="M420,810 L250,640 M30,650 L150,860 M-20,820 L30,650 M580,680 L840,740 L930,540" />
+    <path d="M640,420 L760,590 L580,680 M760,590 L930,540 M1030,570 L760,590 M1320,310 L1280,470" />
+  </g>
+
+  <!-- Sweeping Curved Lines Woven Through the Geometry -->
+  <g fill="none" stroke-linecap="round">
+    <path
+      d="M -40,210 C 210,70 430,360 720,240 C 990,128 1190,340 1480,180"
+      stroke="url(#valorantCurveA)"
+      stroke-width="2"
+      opacity="0.88"
+    />
+    <path
+      d="M -40,234 C 225,98 442,386 730,266 C 996,155 1200,362 1480,206"
+      stroke="url(#goldSheenA)"
+      stroke-width="1"
+      stroke-dasharray="6 8"
+      opacity="0.58"
+    />
+    <path
+      d="M 110,920 C 290,620 590,740 860,520 C 1090,332 1260,510 1480,410"
+      stroke="url(#valorantCurveB)"
+      stroke-width="1.8"
+      opacity="0.8"
+    />
+    <path
+      d="M 460,-20 Q 590,290 310,470 T 30,860"
+      stroke="url(#goldSheenB)"
+      stroke-width="1.25"
+      opacity="0.62"
+    />
+    <path
+      d="M 1290,-20 Q 1080,260 1140,510 T 940,920"
+      stroke="url(#goldSheenA)"
+      stroke-width="1.2"
+      opacity="0.55"
+    />
+    <path
+      d="M 650,90 A 420,420 0 0 1 1340,620"
+      stroke="#ff4655"
+      stroke-width="1"
+      stroke-dasharray="3 10"
+      opacity="0.34"
+    />
+  </g>
+
+  <!-- Golden Glow Halos ONLY at the Background Line Joint Points -->
+  <g opacity="0.68">
+    <circle cx="80" cy="140" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="290" cy="70" r="19" fill="url(#joinGlowGold)" />
+    <circle cx="220" cy="280" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="380" cy="220" r="14" fill="url(#joinGlowGold)" />
+    <circle cx="560" cy="120" r="17" fill="url(#joinGlowGold)" />
+    <circle cx="790" cy="60" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="840" cy="180" r="14" fill="url(#joinGlowGold)" />
+    <circle cx="1010" cy="90" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="980" cy="220" r="18" fill="url(#joinGlowGold)" />
+    <circle cx="1210" cy="130" r="17" fill="url(#joinGlowGold)" />
+    <circle cx="1410" cy="70" r="14" fill="url(#joinGlowGold)" />
+    <circle cx="510" cy="330" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="690" cy="260" r="20" fill="url(#joinGlowGold)" />
+    <circle cx="640" cy="420" r="17" fill="url(#joinGlowGold)" />
+    <circle cx="820" cy="390" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="1140" cy="360" r="19" fill="url(#joinGlowGold)" />
+    <circle cx="1320" cy="310" r="14" fill="url(#joinGlowGold)" />
+    <circle cx="1390" cy="480" r="14" fill="url(#joinGlowGold)" />
+    <circle cx="120" cy="460" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="310" cy="470" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="410" cy="510" r="18" fill="url(#joinGlowGold)" />
+    <circle cx="760" cy="590" r="16" fill="url(#joinGlowGold)" />
+    <circle cx="930" cy="540" r="16" fill="url(#joinGlowGold)" />
+    <circle cx="1030" cy="570" r="18" fill="url(#joinGlowGold)" />
+    <circle cx="1280" cy="470" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="30" cy="650" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="250" cy="640" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="580" cy="680" r="17" fill="url(#joinGlowGold)" />
+    <circle cx="840" cy="740" r="16" fill="url(#joinGlowGold)" />
+    <circle cx="420" cy="810" r="14" fill="url(#joinGlowGold)" />
+    <circle cx="150" cy="860" r="14" fill="url(#joinGlowGold)" />
+    <circle cx="1080" cy="820" r="15" fill="url(#joinGlowGold)" />
+    <circle cx="1350" cy="740" r="17" fill="url(#joinGlowGold)" />
+  </g>
+
+  <!-- Crisp Bright Golden Cores at Every Joint Point -->
+  <g fill="#fff7d6" filter="url(#jointBloom)">
+    <circle cx="80" cy="140" r="2.8" />
+    <circle cx="290" cy="70" r="3.6" />
+    <circle cx="220" cy="280" r="2.8" />
+    <circle cx="380" cy="220" r="2.6" />
+    <circle cx="560" cy="120" r="3.2" />
+    <circle cx="790" cy="60" r="2.8" />
+    <circle cx="840" cy="180" r="2.6" />
+    <circle cx="1010" cy="90" r="2.8" />
+    <circle cx="980" cy="220" r="3.4" />
+    <circle cx="1210" cy="130" r="3.2" />
+    <circle cx="1410" cy="70" r="2.6" />
+    <circle cx="510" cy="330" r="2.8" />
+    <circle cx="690" cy="260" r="3.8" />
+    <circle cx="640" cy="420" r="3.2" />
+    <circle cx="820" cy="390" r="2.8" />
+    <circle cx="1140" cy="360" r="3.6" />
+    <circle cx="1320" cy="310" r="2.6" />
+    <circle cx="1390" cy="480" r="2.6" />
+    <circle cx="120" cy="460" r="2.8" />
+    <circle cx="310" cy="470" r="2.8" />
+    <circle cx="410" cy="510" r="3.3" />
+    <circle cx="760" cy="590" r="3" />
+    <circle cx="930" cy="540" r="3" />
+    <circle cx="1030" cy="570" r="3.4" />
+    <circle cx="1280" cy="470" r="2.8" />
+    <circle cx="30" cy="650" r="2.8" />
+    <circle cx="250" cy="640" r="2.8" />
+    <circle cx="580" cy="680" r="3.2" />
+    <circle cx="840" cy="740" r="3" />
+    <circle cx="420" cy="810" r="2.6" />
+    <circle cx="150" cy="860" r="2.6" />
+    <circle cx="1080" cy="820" r="2.8" />
+    <circle cx="1350" cy="740" r="3.2" />
+  </g>
+
+  <!-- Fine Speckled Gold & Tactical Dust Particles (from reference image) -->
+  <g fill="#e8c87d" opacity="0.48">
+    <circle cx="145" cy="92" r="1.4" />
+    <circle cx="188" cy="184" r="0.9" />
+    <circle cx="260" cy="155" r="1.6" />
+    <circle cx="335" cy="112" r="1" />
+    <circle cx="430" cy="160" r="1.5" />
+    <circle cx="490" cy="68" r="1.1" />
+    <circle cx="620" cy="195" r="1.4" />
+    <circle cx="645" cy="95" r="0.9" />
+    <circle cx="742" cy="142" r="1.6" />
+    <circle cx="910" cy="128" r="1.2" />
+    <circle cx="1095" cy="158" r="1.5" />
+    <circle cx="1152" cy="62" r="1.1" />
+    <circle cx="1310" cy="190" r="1.4" />
+    <circle cx="1370" cy="120" r="0.9" />
+    <circle cx="65" cy="245" r="1.3" />
+    <circle cx="160" cy="355" r="1.5" />
+    <circle cx="295" cy="365" r="1" />
+    <circle cx="445" cy="295" r="1.4" />
+    <circle cx="595" cy="340" r="1.1" />
+    <circle cx="745" cy="330" r="1.6" />
+    <circle cx="915" cy="295" r="1" />
+    <circle cx="1065" cy="295" r="1.5" />
+    <circle cx="1255" cy="255" r="1.2" />
+    <circle cx="1410" cy="350" r="1.4" />
+    <circle cx="95" cy="540" r="1.5" />
+    <circle cx="205" cy="555" r="1" />
+    <circle cx="360" cy="585" r="1.4" />
+    <circle cx="495" cy="465" r="1.1" />
+    <circle cx="520" cy="590" r="1.7" />
+    <circle cx="685" cy="520" r="1.2" />
+    <circle cx="835" cy="485" r="1.5" />
+    <circle cx="875" cy="645" r="1" />
+    <circle cx="995" cy="450" r="1.4" />
+    <circle cx="1175" cy="480" r="1.1" />
+    <circle cx="1225" cy="610" r="1.6" />
+    <circle cx="1325" cy="615" r="1" />
+    <circle cx="110" cy="760" r="1.4" />
+    <circle cx="325" cy="755" r="1.6" />
+    <circle cx="485" cy="740" r="1.1" />
+    <circle cx="660" cy="790" r="1.5" />
+    <circle cx="955" cy="785" r="1.2" />
+    <circle cx="1195" cy="765" r="1.4" />
+  </g>
+</svg>
