@@ -1110,6 +1110,13 @@ function renderScorecard(match) {
   const tourName = getDisplayTourName(match);
   const dateInfo = formatShortDateTime(match.match_date);
 
+  const matchMvpNames = cachedMatchStats
+    .filter((s) => Number(s.match_id) === Number(match.match_id) && Number(s.mvp) > 0)
+    .map((s) => {
+      const p = cachedPlayers.find((pl) => pl.player_id === s.player_id);
+      return p ? p.ign : s.ign || "Unknown";
+    });
+
   const getStatsForTeam = (teamId) => {
     return cachedMatchStats
       .filter((s) => Number(s.match_id) === Number(match.match_id))
@@ -1132,6 +1139,7 @@ function renderScorecard(match) {
           deaths,
           assists: Number(s.assists) || 0,
           kd_ratio: kdRatio,
+          isMvp: Number(s.mvp) > 0,
         };
       });
   };
@@ -1158,8 +1166,10 @@ function renderScorecard(match) {
           ${players
         .map(
           (pl) => `
-              <tr>
-                <td class="sc-player-cell">${escapeHtml(pl.ign)}</td>
+              <tr class="${pl.isMvp ? "sc-mvp-row" : ""}">
+                <td class="sc-player-cell">
+                  <span class="sc-player-wrap">${escapeHtml(pl.ign)}${pl.isMvp ? `<span class="sc-mvp-badge" title="Match MVP">&#9733; MVP</span>` : ""}</span>
+                </td>
                 <td class="sc-kills-cell">${pl.kills}</td>
                 <td class="sc-muted-cell">${pl.deaths}</td>
                 <td class="sc-muted-cell">${pl.assists}</td>
@@ -1221,7 +1231,10 @@ function renderScorecard(match) {
           <span class="sc-winner-icon" aria-hidden="true">&#9733;</span>
           <span>Match Winner // <strong>${escapeHtml(winnerName).toUpperCase()}</strong></span>
         </div>
-        <span class="sc-winner-margin">${t1Score}–${t2Score}</span>
+        <div class="sc-winner-right">
+          ${matchMvpNames.length ? `<span class="sc-winner-mvp">&#9733; MVP // <strong>${escapeHtml(matchMvpNames.join(", ")).toUpperCase()}</strong></span>` : ""}
+          <span class="sc-winner-margin">${t1Score}–${t2Score}</span>
+        </div>
       </div>
 
       <!-- SIDE-BY-SIDE TEAM STATS PANELS -->

@@ -1,0 +1,538 @@
+/* ==========================================================================
+   EMS Broadcast Fullscreen Launch Intro
+   Matches the Tactical Ops 2026 theme & exact approved slowed pacing
+   ========================================================================== */
+
+html.intro-active,
+html.intro-active body {
+  overflow: hidden !important;
+}
+
+.ems-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  user-select: none;
+  cursor: pointer;
+  contain: layout style paint;
+}
+
+.ems-intro.is-hidden {
+  display: none;
+}
+
+/* Diagonal split shutter blades */
+.ems-intro-blade {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 59, 79, 0.16) 0%, transparent 48%),
+    repeating-linear-gradient(
+      -56deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 20px,
+      transparent 20px,
+      transparent 46px
+    ),
+    linear-gradient(160deg, #0b0d18 0%, #05060b 55%, #090611 100%);
+  transition: transform 1350ms cubic-bezier(0.45, 0, 0.15, 1);
+  will-change: transform;
+}
+
+.ems-intro-blade-left {
+  clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%);
+}
+
+.ems-intro-blade-right {
+  clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+}
+
+/* Crisp glowing seam along the diagonal split edge */
+.ems-intro-blade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.ems-intro-blade-left::after {
+  clip-path: polygon(61.55% 0, 62% 0, 38% 100%, 37.55% 100%);
+  background: linear-gradient(180deg, #ff4655 0%, #ffffff 50%, #ff4655 100%);
+}
+
+.ems-intro-blade-right::after {
+  clip-path: polygon(62% 0, 62.45% 0, 38.45% 100%, 38% 100%);
+  background: linear-gradient(180deg, #ff4655 0%, #ffffff 50%, #ff4655 100%);
+}
+
+.ems-intro.exit-blades .ems-intro-blade::after {
+  opacity: 0.95;
+}
+
+/* Exit: Diagonal Blades */
+.ems-intro.exit-blades {
+  pointer-events: none;
+}
+
+.ems-intro.exit-blades .ems-intro-blade-left {
+  transform: translate(-102%, -18%);
+}
+
+.ems-intro.exit-blades .ems-intro-blade-right {
+  transform: translate(102%, 18%);
+}
+
+.ems-intro.exit-blades .ems-intro-fx,
+.ems-intro.exit-blades .ems-intro-ui,
+.ems-intro.exit-blades .ems-intro-hud,
+.ems-intro.exit-blades .ems-intro-skip {
+  opacity: 0 !important;
+  transform: translate3d(0, 0, 0) scale(1.06);
+  transition: opacity 420ms ease, transform 520ms ease;
+}
+
+/* Ambient Canvas (wireframe floor + embers) */
+#ems-intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Scanline + vignette overlay */
+.ems-intro-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 50% 45%, transparent 32%, rgba(0, 0, 0, 0.78) 100%);
+}
+
+/* Diagonal laser slash — pure GPU gradient glow (no animated box-shadow blur) */
+.ems-intro-slash {
+  position: absolute;
+  top: 50%;
+  left: -30%;
+  width: 160%;
+  height: 44px;
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 59, 79, 0) 0%,
+    rgba(255, 59, 79, 0.28) 32%,
+    rgba(255, 59, 79, 0.72) 44%,
+    rgba(255, 255, 255, 0.96) 50%,
+    rgba(255, 59, 79, 0.72) 56%,
+    rgba(255, 59, 79, 0.28) 68%,
+    rgba(255, 59, 79, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  transform: translate3d(0, -50%, 0) rotate(-16deg) scaleX(0);
+  transform-origin: center center;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ems-intro.phase-slash .ems-intro-slash {
+  animation: emsSlashStrike 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* White/crimson impact flash */
+.ems-intro-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 59, 79, 0.32) 32%, transparent 65%);
+  opacity: 0;
+  will-change: opacity;
+}
+
+.ems-intro.phase-slam .ems-intro-flash {
+  animation: emsFlashBang 720ms ease-out forwards;
+}
+
+/* Corner HUD Brackets & Micro Labels */
+.ems-intro-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ems-cb {
+  position: absolute;
+  width: clamp(28px, 3vw, 44px);
+  height: clamp(28px, 3vw, 44px);
+  border: 0 solid #ff4655;
+  opacity: 0;
+  transition: transform 820ms cubic-bezier(0.16, 1, 0.3, 1), opacity 550ms ease;
+}
+
+.ems-cb-tl { top: 24px; left: 24px; border-top-width: 2px; border-left-width: 2px; transform: translate(-22px, -22px); }
+.ems-cb-tr { top: 24px; right: 24px; border-top-width: 2px; border-right-width: 2px; transform: translate(22px, -22px); }
+.ems-cb-bl { bottom: 24px; left: 24px; border-bottom-width: 2px; border-left-width: 2px; transform: translate(-22px, 22px); }
+.ems-cb-br { bottom: 24px; right: 24px; border-bottom-width: 2px; border-right-width: 2px; transform: translate(22px, 22px); }
+
+.ems-intro.phase-boot .ems-cb {
+  opacity: 0.95;
+  transform: translate(0, 0);
+}
+
+.ems-hud-micro {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.78);
+  opacity: 0;
+  transition: opacity 550ms ease;
+}
+
+.ems-hud-micro.tl { top: 32px; left: 76px; }
+.ems-hud-micro.tr { top: 32px; right: 76px; color: rgba(255, 70, 85, 0.9); }
+
+.ems-intro.phase-boot .ems-hud-micro {
+  opacity: 1;
+}
+
+/* Center UI: Reticle + Shockwaves + Giant Falcon Crest + Headline */
+.ems-intro-ui {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.ems-crest-arena {
+  position: relative;
+  width: clamp(270px, 34vw, 420px);
+  height: clamp(200px, 25vw, 310px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Counter-rotating precision SVG reticle */
+.ems-reticle-svg {
+  position: absolute;
+  width: clamp(260px, 32vw, 390px);
+  height: clamp(260px, 32vw, 390px);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1.45);
+  transition: opacity 680ms ease, transform 980ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ems-intro.phase-boot .ems-reticle-svg {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ems-spin-cw {
+  transform-origin: 100px 100px;
+  animation: emsSpinCw 12s linear infinite;
+  will-change: transform;
+}
+
+.ems-spin-ccw {
+  transform-origin: 100px 100px;
+  animation: emsSpinCcw 8s linear infinite;
+  will-change: transform;
+}
+
+/* Double expanding shockwave rings — zero animated blur shadow */
+.ems-shockwave {
+  position: absolute;
+  width: clamp(120px, 14vw, 180px);
+  height: clamp(120px, 14vw, 180px);
+  border-radius: 50%;
+  border: 2px solid rgba(255, 70, 85, 0.95);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.45);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.ems-shockwave::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 70, 85, 0.25);
+}
+
+.ems-shockwave.s2 {
+  border-color: rgba(248, 250, 252, 0.65);
+  border-width: 1px;
+}
+
+.ems-shockwave.s2::after {
+  display: none;
+}
+
+.ems-intro.phase-slam .ems-shockwave.s1 {
+  animation: emsWaveOut 1250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ems-intro.phase-slam .ems-shockwave.s2 {
+  animation: emsWaveOut 1500ms 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Oversized Falcon Crest with composited backlight glow + sheen sweep */
+.ems-crest-hero {
+  position: relative;
+  width: clamp(230px, 28vw, 340px);
+  height: clamp(180px, 22vw, 270px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(1.55);
+  transition: opacity 380ms ease, transform 880ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.ems-crest-hero::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 59, 79, 0.42) 0%, rgba(255, 59, 79, 0.12) 40%, transparent 70%);
+  opacity: 0.7;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.ems-crest-hero img {
+  width: clamp(220px, 27vw, 328px);
+  height: clamp(220px, 27vw, 328px);
+  object-fit: contain;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.ems-crest-ghost {
+  position: absolute !important;
+  inset: 0;
+  margin: auto;
+  z-index: 1 !important;
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+.ems-intro.phase-slam .ems-crest-hero {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ems-intro.phase-slam .ems-crest-ghost.g-red {
+  animation: emsGhostLeft 700ms ease-out forwards;
+}
+
+.ems-intro.phase-slam .ems-crest-ghost.g-cyan {
+  animation: emsGhostRight 700ms ease-out forwards;
+}
+
+.ems-crest-sheen {
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 46%;
+  height: 140%;
+  z-index: 3;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.62) 48%,
+    rgba(255, 70, 85, 0.28) 60%,
+    transparent 100%
+  );
+  transform: translate3d(-185%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ems-intro.phase-sheen .ems-crest-sheen {
+  animation: emsSheenSweep 1150ms ease forwards;
+}
+
+.ems-intro.phase-text .ems-crest-hero::before {
+  animation: emsCrestPulse 1.8s ease-in-out infinite;
+}
+
+/* Decoded headline + glowing horizontal rule */
+.ems-headline-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms ease, transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ems-intro.phase-text .ems-headline-wrap {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ems-headline-main {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(22px, 2.8vw, 34px);
+  letter-spacing: 0.18em;
+  color: #f8fafc;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(255, 59, 79, 0.38);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.1em;
+}
+
+.ems-headline-rule {
+  width: min(440px, 78vw);
+  height: 2px;
+  margin: 10px 0 8px;
+  background: linear-gradient(90deg, transparent 0%, #ff4655 25%, #f8fafc 50%, #ff4655 75%, transparent 100%);
+  transform: scaleX(0);
+  transform-origin: center center;
+  transition: transform 1050ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.ems-intro.phase-text .ems-headline-rule {
+  transform: scaleX(1);
+}
+
+.ems-headline-sub {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 1.1vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+/* Skip button */
+.ems-intro-skip {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  z-index: 8;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+  background: rgba(10, 12, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 6px 14px;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.ems-intro-skip:hover {
+  color: #ffffff;
+  border-color: #ff4655;
+  background: rgba(255, 70, 85, 0.16);
+}
+
+/* Keyframes */
+@keyframes emsSpinCw {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes emsSpinCcw {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes emsSlashStrike {
+  0% { opacity: 0; transform: translate3d(0, -50%, 0) rotate(-16deg) scaleX(0); }
+  30% { opacity: 1; transform: translate3d(0, -50%, 0) rotate(-16deg) scaleX(1.05); }
+  100% { opacity: 0; transform: translate3d(0, -50%, 0) rotate(-16deg) scaleX(1.15); }
+}
+
+@keyframes emsFlashBang {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@keyframes emsWaveOut {
+  0% { opacity: 0.95; transform: translate3d(0, 0, 0) scale(0.45); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0) scale(3.4); }
+}
+
+@keyframes emsGhostLeft {
+  0% { opacity: 0.8; transform: translate3d(-18px, 0, 0) scale(1.04); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes emsGhostRight {
+  0% { opacity: 0.65; transform: translate3d(18px, 0, 0) scale(1.04); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes emsSheenSweep {
+  from { transform: translate3d(-185%, 0, 0) skewX(-20deg); }
+  to { transform: translate3d(315%, 0, 0) skewX(-20deg); }
+}
+
+@keyframes emsCrestPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes emsShakeMini {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-2px, -1px); }
+  80% { transform: translate(2px, 1px); }
+}
+
+.ems-intro.shake .ems-intro-ui {
+  animation: emsShakeMini 260ms ease;
+}
+
+@media (max-width: 640px) {
+  .ems-hud-micro.tl,
+  .ems-hud-micro.tr {
+    display: none;
+  }
+}
+

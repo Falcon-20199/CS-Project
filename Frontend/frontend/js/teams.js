@@ -458,7 +458,12 @@ teamsGrid.addEventListener("click", (event) => {
 
   const card = event.target.closest(".team-flip-card[data-team-id]");
   if (card) {
-    window.location.href = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
+    const url = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
+    if (typeof window.emsNavigateWithLoader === "function") {
+      window.emsNavigateWithLoader(url);
+    } else {
+      window.location.href = url;
+    }
   }
 });
 
@@ -467,7 +472,12 @@ teamsGrid.addEventListener("keydown", (event) => {
   const card = event.target.closest(".team-flip-card[data-team-id]");
   if (!card || event.target.closest("button, a")) return;
   event.preventDefault();
-  window.location.href = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
+  const url = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
+  if (typeof window.emsNavigateWithLoader === "function") {
+    window.emsNavigateWithLoader(url);
+  } else {
+    window.location.href = url;
+  }
 });
 
 function openEditTeamModal(team) {

@@ -1,14 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esports Management | Tactical Ops System</title>
   <link rel="icon" type="image/png" href="assets/ems-logo.png?v=20261220e" />
-  <link rel="stylesheet" href="css/style.css?v=20261221a" />
+  <link rel="stylesheet" href="css/style.css?v=20261221o" />
   <link rel="stylesheet" href="css/bg3d.css?v=20261214l" />
+  <link rel="stylesheet" href="css/intro.css?v=20261221h" />
+  <link rel="stylesheet" href="css/page-loader.css?v=20261221o" />
+  <script>
+    (function () {
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      var navType = nav ? nav.type : "navigate";
+      var fromSameSite = false;
+      try {
+        if (document.referrer) {
+          fromSameSite = new URL(document.referrer).origin === location.origin;
+        }
+      } catch (e) { }
+      if (navType === "reload" || (navType === "navigate" && !fromSameSite)) {
+        document.documentElement.classList.add("intro-active");
+      }
+    })();
+  </script>
+  <script src="js/page-loader.js?v=20261221o"></script>
 </head>
+
 <body class="page-dashboard">
+  <!-- Fullscreen Broadcast Launch Intro (plays on every load/reload, skippable) -->
+  <div class="ems-intro" id="ems-intro" role="dialog" aria-label="Esports Management launch animation">
+    <div class="ems-intro-blade ems-intro-blade-left"></div>
+    <div class="ems-intro-blade ems-intro-blade-right"></div>
+
+    <canvas id="ems-intro-canvas" class="ems-intro-fx" aria-hidden="true"></canvas>
+    <div class="ems-intro-scan ems-intro-fx" aria-hidden="true"></div>
+
+    <div class="ems-intro-hud" aria-hidden="true">
+      <span class="ems-cb ems-cb-tl"></span>
+      <span class="ems-cb ems-cb-tr"></span>
+      <span class="ems-cb ems-cb-bl"></span>
+      <span class="ems-cb ems-cb-br"></span>
+      <span class="ems-hud-micro tl">SYS // EMS-2026</span>
+      <span class="ems-hud-micro tr" id="ems-intro-lock">&#9679; LOCKING</span>
+    </div>
+
+    <div class="ems-intro-slash" aria-hidden="true"></div>
+    <div class="ems-intro-flash" aria-hidden="true"></div>
+
+    <div class="ems-intro-ui">
+      <div class="ems-crest-arena">
+        <svg class="ems-reticle-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <g class="ems-spin-cw">
+            <circle cx="100" cy="100" r="88" stroke="rgba(255,70,85,0.34)" stroke-width="1" stroke-dasharray="14 10" />
+            <circle cx="100" cy="100" r="95" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="2 10" />
+          </g>
+          <g class="ems-spin-ccw">
+            <path d="M100 18 A82 82 0 0 1 168 54" stroke="#ff4655" stroke-width="2" />
+            <path d="M100 182 A82 82 0 0 1 32 146" stroke="#ff4655" stroke-width="2" />
+            <path d="M18 100 A82 82 0 0 1 54 32" stroke="rgba(248,250,252,0.55)" stroke-width="1.2" />
+            <path d="M182 100 A82 82 0 0 1 146 168" stroke="rgba(248,250,252,0.55)" stroke-width="1.2" />
+          </g>
+          <line x1="100" y1="2" x2="100" y2="14" stroke="#ff4655" stroke-width="2" />
+          <line x1="100" y1="186" x2="100" y2="198" stroke="#ff4655" stroke-width="2" />
+          <line x1="2" y1="100" x2="14" y2="100" stroke="#f8fafc" stroke-width="1.5" />
+          <line x1="186" y1="100" x2="198" y2="100" stroke="#f8fafc" stroke-width="1.5" />
+        </svg>
+
+        <div class="ems-shockwave s1"></div>
+        <div class="ems-shockwave s2"></div>
+
+        <div class="ems-crest-hero">
+          <img class="ems-crest-ghost g-red" src="assets/ems-logo.png?v=20261220e" alt="" aria-hidden="true" />
+          <img class="ems-crest-ghost g-cyan" src="assets/ems-logo.png?v=20261220e" alt="" aria-hidden="true" />
+          <img src="assets/ems-logo.png?v=20261220e" alt="Falcon Crest" />
+          <div class="ems-crest-sheen"></div>
+        </div>
+      </div>
+
+      <div class="ems-headline-wrap">
+        <div class="ems-headline-main" id="ems-intro-headline">ESPORTS MANAGEMENT</div>
+        <div class="ems-headline-rule"></div>
+        <div class="ems-headline-sub">TACTICAL OPS // SEASON 2026</div>
+      </div>
+    </div>
+
+    <button class="ems-intro-skip" id="ems-intro-skip" type="button">Skip</button>
+  </div>
+  <script>
+    if (!document.documentElement.classList.contains("intro-active")) {
+      document.getElementById("ems-intro")?.classList.add("is-hidden");
+    }
+  </script>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <div class="app-shell">
     <header class="topbar">
@@ -69,13 +153,8 @@
 
         <div class="topbar-right">
           <span id="data-mode-pill" class="mode-pill">Loading...</span>
-          <button
-            type="button"
-            id="mobile-menu-btn"
-            class="mobile-menu-btn"
-            aria-label="Toggle navigation"
-            aria-expanded="false"
-          >
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation"
+            aria-expanded="false">
             Menu
           </button>
         </div>
@@ -182,7 +261,8 @@
         <span class="hud-frame" aria-hidden="true"></span>
         <span class="mvp-tag">
           <svg class="mvp-crown-icon" viewBox="0 0 28 22" fill="none" aria-hidden="true">
-            <path d="M3 17L1.5 5L8.5 11L14 3L19.5 11L26.5 5L25 17H3Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+            <path d="M3 17L1.5 5L8.5 11L14 3L19.5 11L26.5 5L25 17H3Z" fill="currentColor" fill-opacity="0.28"
+              stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
             <line x1="4" y1="20" x2="24" y2="20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
           </svg>
           <span>MVP SPOTLIGHT</span>
@@ -492,7 +572,9 @@
     refreshBtn.addEventListener("click", loadDashboard);
     loadDashboard();
   </script>
+  <script src="js/intro.js?v=20261221o"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="js/bg3d.js?v=20261214l"></script>
+  <script src="js/bg3d.js?v=20261221g"></script>
 </body>
+
 </html>

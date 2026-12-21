@@ -6998,13 +6998,11 @@ body.page-team #panel-delete-team-btn:hover {
   background:
     radial-gradient(circle at 6% 12%, rgba(var(--hud-t1-rgb), 0.16) 0%, transparent 42%),
     radial-gradient(circle at 94% 88%, rgba(var(--hud-t2-rgb), 0.16) 0%, transparent 42%),
-    repeating-linear-gradient(
-      -56deg,
+    repeating-linear-gradient(-56deg,
       rgba(255, 255, 255, 0.018) 0px,
       rgba(255, 255, 255, 0.018) 18px,
       transparent 18px,
-      transparent 40px
-    ),
+      transparent 40px),
     rgba(10, 11, 20, 0.96);
   border: none;
   box-shadow:
@@ -7022,18 +7020,14 @@ body.page-team #panel-delete-team-btn:hover {
   inset: 0;
   pointer-events: none;
   z-index: 5;
-  clip-path: polygon(
-    evenodd,
-    16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px, 16px 0,
-    16.6px 1.5px, 1.5px 16.6px, 1.5px calc(100% - 1.5px), calc(100% - 16.6px) calc(100% - 1.5px),
-    calc(100% - 1.5px) calc(100% - 16.6px), calc(100% - 1.5px) 1.5px, 16.6px 1.5px
-  );
-  background: linear-gradient(
-    112deg,
-    rgba(var(--hud-t1-rgb), 0.78) 0%,
-    rgba(255, 255, 255, 0.18) 50%,
-    rgba(var(--hud-t2-rgb), 0.78) 100%
-  );
+  clip-path: polygon(evenodd,
+      16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px, 16px 0,
+      16.6px 1.5px, 1.5px 16.6px, 1.5px calc(100% - 1.5px), calc(100% - 16.6px) calc(100% - 1.5px),
+      calc(100% - 1.5px) calc(100% - 16.6px), calc(100% - 1.5px) 1.5px, 16.6px 1.5px);
+  background: linear-gradient(112deg,
+      rgba(var(--hud-t1-rgb), 0.78) 0%,
+      rgba(255, 255, 255, 0.18) 50%,
+      rgba(var(--hud-t2-rgb), 0.78) 100%);
 }
 
 /* Glowing corner tactical brackets (empty overlay, never blurs text) */
@@ -7178,13 +7172,11 @@ body.page-team #panel-delete-team-btn:hover {
   background:
     radial-gradient(circle at 14% 50%, rgba(var(--hud-t1-rgb), 0.22) 0%, transparent 48%),
     radial-gradient(circle at 86% 50%, rgba(var(--hud-t2-rgb), 0.22) 0%, transparent 48%),
-    repeating-linear-gradient(
-      -56deg,
+    repeating-linear-gradient(-56deg,
       rgba(255, 255, 255, 0.024) 0px,
       rgba(255, 255, 255, 0.024) 14px,
       transparent 14px,
-      transparent 30px
-    ),
+      transparent 30px),
     rgba(13, 15, 28, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.10);
   clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
@@ -7402,6 +7394,34 @@ body.page-team #panel-delete-team-btn:hover {
   font-size: 12px;
 }
 
+.sc-winner-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sc-winner-mvp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  background: rgba(251, 191, 36, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #FBBF24;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+
+.sc-winner-mvp strong {
+  color: #FEF3C7;
+  font-weight: 800;
+}
+
 .sc-winner-margin {
   font-size: 11px;
   font-weight: 700;
@@ -7530,6 +7550,42 @@ body.page-team #panel-delete-team-btn:hover {
   font-weight: 700;
   color: #f8fafc;
   letter-spacing: 0.01em;
+}
+
+.sc-player-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sc-stat-table tbody tr.sc-mvp-row {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.14) 0%, rgba(251, 191, 36, 0.03) 70%, transparent 100%);
+  box-shadow: inset 3px 0 0 #FBBF24;
+}
+
+.sc-stat-table tbody tr.sc-mvp-row:hover {
+  background: linear-gradient(90deg, rgba(251, 191, 36, 0.22) 0%, rgba(251, 191, 36, 0.08) 70%, transparent 100%);
+}
+
+.sc-stat-table tbody tr.sc-mvp-row .sc-player-cell {
+  color: #FEF3C7;
+}
+
+.sc-mvp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #FBBF24;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.50);
+  border-radius: 2px;
+  line-height: 1.4;
 }
 
 .sc-kills-cell {
@@ -8179,9 +8235,9 @@ body.page-team #panel-delete-team-btn:hover {
 
 @media (prefers-reduced-motion: reduce) {
 
-  *,
-  *::before,
-  *::after {
+  *:not(#ems-intro):not(#ems-intro *):not(#ems-page-loader):not(#ems-page-loader *):not(.ems-rev),
+  *:not(#ems-intro):not(#ems-intro *):not(#ems-page-loader):not(#ems-page-loader *):not(.ems-rev)::before,
+  *:not(#ems-intro):not(#ems-intro *):not(#ems-page-loader):not(#ems-page-loader *):not(.ems-rev)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

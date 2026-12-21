@@ -648,6 +648,8 @@
             createAngularBracket([[-6.0, 6.8], [-4.8, 6.2], [4.8, 6.2], [6.0, 6.8]], 0x8B5CF6, 0.12, -21);
         }
 
+        let introRenderedOnce = false;
+
         function animate() {
             if (document.hidden) {
                 rafId = null;
@@ -655,6 +657,16 @@
             }
 
             rafId = requestAnimationFrame(animate);
+            // Pause heavy WebGL rendering while fullscreen intro covers the screen
+            if (
+                document.documentElement.classList.contains('intro-active') &&
+                !window.__emsIntroOpening &&
+                introRenderedOnce
+            ) {
+                clock.getDelta();
+                return;
+            }
+            introRenderedOnce = true;
             const dt = Math.min(clock.getDelta(), 0.05);
             elapsed += dt;
 
