@@ -1,7 +1,7 @@
 import {
   getLeaderboardReport,
   getTeams,
-} from "./api.js?v=20261215c";
+} from "./api.js?v=20261222a";
 import {
   animateCounter,
   escapeHtml,

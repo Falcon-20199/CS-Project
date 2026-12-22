@@ -145,13 +145,6 @@
     window.removeEventListener("resize", resizeCanvas);
     window.removeEventListener("keydown", onKeyDown);
 
-    // Trigger staggered box entrances once the diagonal blades have opened
-    setTimeout(() => {
-      if (typeof window.emsPlayPageReveal === "function") {
-        window.emsPlayPageReveal();
-      }
-    }, 520);
-
     setTimeout(() => {
       document.documentElement.classList.remove("intro-active");
       intro.remove();

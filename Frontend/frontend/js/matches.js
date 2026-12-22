@@ -7,7 +7,7 @@ import {
   getPlayers,
   getTeams,
   updateMatchWinner,
-} from "./api.js?v=20261220a";
+} from "./api.js?v=20261222a";
 import {
   confirmDelete,
   escapeHtml,

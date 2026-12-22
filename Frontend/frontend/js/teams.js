@@ -6,7 +6,7 @@ import {
   getPlayers,
   getTeams,
   updateTeam,
-} from "./api.js?v=20261215d";
+} from "./api.js?v=20261222a";
 import {
   PRIMARY_REGIONS,
   REGION_OPTIONS,
@@ -458,12 +458,7 @@ teamsGrid.addEventListener("click", (event) => {
 
   const card = event.target.closest(".team-flip-card[data-team-id]");
   if (card) {
-    const url = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
-    if (typeof window.emsNavigateWithLoader === "function") {
-      window.emsNavigateWithLoader(url);
-    } else {
-      window.location.href = url;
-    }
+    window.location.href = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
   }
 });
 
@@ -472,12 +467,7 @@ teamsGrid.addEventListener("keydown", (event) => {
   const card = event.target.closest(".team-flip-card[data-team-id]");
   if (!card || event.target.closest("button, a")) return;
   event.preventDefault();
-  const url = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
-  if (typeof window.emsNavigateWithLoader === "function") {
-    window.emsNavigateWithLoader(url);
-  } else {
-    window.location.href = url;
-  }
+  window.location.href = `team.html?id=${encodeURIComponent(card.dataset.teamId)}`;
 });
 
 function openEditTeamModal(team) {

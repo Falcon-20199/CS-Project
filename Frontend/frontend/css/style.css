@@ -8235,9 +8235,9 @@ body.page-team #panel-delete-team-btn:hover {
 
 @media (prefers-reduced-motion: reduce) {
 
-  *:not(#ems-intro):not(#ems-intro *):not(#ems-page-loader):not(#ems-page-loader *):not(.ems-rev),
-  *:not(#ems-intro):not(#ems-intro *):not(#ems-page-loader):not(#ems-page-loader *):not(.ems-rev)::before,
-  *:not(#ems-intro):not(#ems-intro *):not(#ems-page-loader):not(#ems-page-loader *):not(.ems-rev)::after {
+  *:not(#ems-intro):not(#ems-intro *),
+  *:not(#ems-intro):not(#ems-intro *)::before,
+  *:not(#ems-intro):not(#ems-intro *)::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

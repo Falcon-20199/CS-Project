@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="css/style.css?v=20261221o" />
   <link rel="stylesheet" href="css/bg3d.css?v=20261214l" />
   <link rel="stylesheet" href="css/intro.css?v=20261221h" />
-  <link rel="stylesheet" href="css/page-loader.css?v=20261221o" />
   <script>
     (function () {
       var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
@@ -25,7 +24,6 @@
       }
     })();
   </script>
-  <script src="js/page-loader.js?v=20261221o"></script>
 </head>
 
 <body class="page-dashboard">
@@ -275,13 +273,14 @@
 
   <script type="module">
     import {
+      API_BASE,
+      USE_MOCK_DATA,
       getLeaderboardReport,
       getMatches,
-      getMatchStatsReport,
       getPendingStatsReport,
       getPlayers,
       getTeams,
-    } from "./js/api.js?v=20261214s";
+    } from "./js/api.js?v=20261222a";
     import {
       animateCounter,
       escapeHtml,
@@ -455,14 +454,25 @@
 
     async function loadDashboard() {
       try {
-        const [teams, players, matches, statsReport, leaderboard, pendingReport] = await Promise.all([
-          getTeams(),
-          getPlayers(),
-          getMatches(),
-          getMatchStatsReport(),
-          getLeaderboardReport().catch(() => []),
-          getPendingStatsReport(),
-        ]);
+        let teams, players, matches, leaderboard, pendingReport;
+        if (!USE_MOCK_DATA) {
+          const resp = await fetch(`${API_BASE}/dashboard`);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const bundle = await resp.json();
+          teams = bundle.teams || [];
+          players = bundle.players || [];
+          matches = bundle.matches || [];
+          leaderboard = bundle.leaderboard || [];
+          pendingReport = bundle.pending_report || { pending_count: 0, pending_matches: 0, completed_matches: 0 };
+        } else {
+          [teams, players, matches, leaderboard, pendingReport] = await Promise.all([
+            getTeams(),
+            getPlayers(),
+            getMatches(),
+            getLeaderboardReport().catch(() => []),
+            getPendingStatsReport(),
+          ]);
+        }
 
         const teamMap = new Map(teams.map((t) => [t.team_id, t]));
         const completedCount = matches.filter((m) => m.winner_id !== null && m.winner_id !== undefined).length;

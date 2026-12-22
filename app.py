@@ -6,10 +6,24 @@ Uses practice.py functions with schema adaptations
 
 from flask import Flask, jsonify, request
 from flask_cors import CORS
+import time
 import practice
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, max_age=86400)
+
+_DASH_CACHE = {'ts': 0.0, 'payload': None}
+_DASH_CACHE_TTL = 10.0
+
+def _invalidate_dash_cache():
+    _DASH_CACHE['ts'] = 0.0
+    _DASH_CACHE['payload'] = None
+
+@app.after_request
+def _auto_invalidate_on_write(response):
+    if request.method in ('POST', 'PUT', 'PATCH', 'DELETE') and response.status_code < 400:
+        _invalidate_dash_cache()
+    return response
 
 
 # ============================================================================
@@ -544,6 +558,35 @@ def get_pending_stats_report():
         'pending_matches': row[1],
         'completed_matches': row[2],
     }), 200
+
+
+@app.route('/api/dashboard', methods=['GET'])
+def get_dashboard_bundle():
+    """GET /api/dashboard - Single fast bundled response for the Dashboard page."""
+    now = time.monotonic()
+    if _DASH_CACHE['payload'] is not None and (now - _DASH_CACHE['ts']) < _DASH_CACHE_TTL:
+        return jsonify(_DASH_CACHE['payload']), 200
+
+    teams_res = get_teams()[0].get_json() or []
+    players_res = get_players()[0].get_json() or []
+    matches_res = get_matches()[0].get_json() or []
+    leaderboard_res = get_leaderboard_report()[0].get_json() or []
+    pending_res = get_pending_stats_report()[0].get_json() or {
+        'pending_count': 0,
+        'pending_matches': 0,
+        'completed_matches': 0,
+    }
+
+    payload = {
+        'teams': teams_res,
+        'players': players_res,
+        'matches': matches_res,
+        'leaderboard': leaderboard_res,
+        'pending_report': pending_res,
+    }
+    _DASH_CACHE['ts'] = now
+    _DASH_CACHE['payload'] = payload
+    return jsonify(payload), 200
 
 
 # ============================================================================

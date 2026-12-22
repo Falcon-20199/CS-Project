@@ -9,7 +9,7 @@ import {
   getPlayers,
   getTeams,
   updateStat,
-} from "./api.js?v=20261214k";
+} from "./api.js?v=20261222a";
 import {
   animateCounter,
   confirmDelete,

@@ -79,12 +79,13 @@ function writeMockStore(store) {
 async function apiFetch(path, options = {}) {
   setLoading(1);
   try {
+    const headers = { ...(options.headers || {}) };
+    if (options.body !== undefined && !("Content-Type" in headers)) {
+      headers["Content-Type"] = "application/json";
+    }
     const response = await fetch(`${API_BASE}${path}`, {
-      headers: {
-        "Content-Type": "application/json",
-        ...(options.headers || {}),
-      },
       ...options,
+      headers,
     });
 
     const contentType = response.headers.get("content-type") || "";

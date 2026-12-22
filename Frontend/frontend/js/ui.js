@@ -1,4 +1,4 @@
-import { API_BASE, USE_MOCK_DATA, subscribeLoading } from "./api.js?v=20261214k";
+import { API_BASE, USE_MOCK_DATA, subscribeLoading } from "./api.js?v=20261222a";
 
 /**
  * Escape HTML special characters before interpolating data into templates.

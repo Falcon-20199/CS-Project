@@ -7,7 +7,7 @@ import {
   getTeams,
   updatePlayer,
   updateTeam,
-} from "./api.js?v=20261215d";
+} from "./api.js?v=20261222a";
 import {
   REGION_OPTIONS,
   animateCounter,
