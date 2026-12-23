@@ -78,10 +78,7 @@ const BAR_PALETTE = [
 ];
 
 function computePerfScore(row) {
-  const kills = Number(row.total_kills) || 0;
-  const assists = Number(row.total_assists) || 0;
-  const matches = Number(row.matches_played) || 0;
-  return Number((kills * 4.5 + assists * 2 + matches * 10).toFixed(1));
+  return Number((Number(row.perf_score) || 0).toFixed(2));
 }
 
 function getSortedLeaderboardRows() {

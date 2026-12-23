@@ -522,10 +522,18 @@ def get_leaderboard_report():
     aces_by_player = {}
     all_stats = practice.show_player_stats() or []
     for s in all_stats:
-            pid = s[2]
-            aces = int(s[8] or 0)
-            if pid is not None:
-                aces_by_player[pid] = aces_by_player.get(pid, 0) + aces
+        pid = s[2]
+        aces = int(s[8] or 0)
+        if pid is not None:
+            aces_by_player[pid] = aces_by_player.get(pid, 0) + aces
+
+    perf_by_player = {}
+    try:
+        ratings_rows = practice.show_leaderboard() or []
+        for lr in ratings_rows:
+            perf_by_player[lr[0]] = round(float(lr[9] or 0), 2)
+    except Exception:
+        pass
 
     result = []
     for r in rows:
@@ -537,8 +545,10 @@ def get_leaderboard_report():
             'total_kills': r[4],
             'total_assists': r[5],
             'total_aces': aces_by_player.get(r[0], 0),
+            'perf_score': perf_by_player.get(r[0], 0.0),
         })
 
+    result.sort(key=lambda x: x['perf_score'], reverse=True)
     for i, r in enumerate(result):
         r['rank'] = i + 1
 
